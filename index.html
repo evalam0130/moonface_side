@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>為什麼月亮只有一張臉？ - 五年級天文教學</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Smooth transitions for SVG transforms */
+        #moon-group, #earth-body { transition: transform 0.05s linear; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border-4 border-indigo-100">
+        
+        <!-- Header -->
+        <header class="bg-indigo-600 p-6 text-white text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+            <h1 class="text-3xl md:text-4xl font-bold mb-2 relative z-10">🌕 為什麼月亮只有一張臉？</h1>
+            <p class="text-indigo-100 text-lg relative z-10">五年級天文探索單元：月球的運動</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+            
+            <!-- Left: Animation Canvas -->
+            <div class="bg-slate-900 p-6 flex flex-col items-center justify-center relative min-h-[400px]">
+                <div class="absolute top-4 left-4 text-slate-400 text-sm flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4"></i>
+                    <span>觀察旗子與黃色箭頭的方向</span>
+                </div>
+
+                <svg width="400" height="400" viewBox="0 0 400 400" class="w-full h-auto max-w-[400px]">
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#fbbf24" />
+                        </marker>
+                    </defs>
+
+                    <!-- Stars Background -->
+                    <circle cx="50" cy="50" r="1" fill="white" opacity="0.5" />
+                    <circle cx="350" cy="80" r="1.5" fill="white" opacity="0.7" />
+                    <circle cx="100" cy="300" r="1" fill="white" opacity="0.4" />
+                    <circle cx="300" cy="350" r="1.5" fill="white" opacity="0.6" />
+                    <circle cx="200" cy="50" r="1" fill="white" opacity="0.3" />
+                    <circle cx="20" cy="200" r="1" fill="white" opacity="0.3" />
+
+                    <!-- Sun (Updated: Bigger & Static) -->
+                    <g id="sun-group" transform="translate(60, 60) scale(1.5)">
+                        <g>
+                            <line x1="0" y1="-35" x2="0" y2="-28" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <line x1="0" y1="35" x2="0" y2="28" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <line x1="-35" y1="0" x2="-28" y2="0" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <line x1="35" y1="0" x2="28" y2="0" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <line x1="-25" y1="-25" x2="-20" y2="-20" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <line x1="25" y1="25" x2="20" y2="20" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <line x1="-25" y1="25" x2="-20" y2="20" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            <line x1="25" y1="-25" x2="20" y2="-20" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                        </g>
+                        <circle r="20" fill="#fbbf24" stroke="#f59e0b" stroke-width="2" />
+                    </g>
+
+                    <!-- Orbit Path -->
+                    <circle id="orbit-path" cx="200" cy="200" r="120" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5,5" />
+                    
+                    <!-- Center Marker (for Revolution Only) -->
+                    <circle id="center-marker" cx="200" cy="200" r="3" fill="#475569" style="display: none;" />
+
+                    <!-- Earth Group -->
+                    <g id="earth-group">
+                        <!-- Vision Cone -->
+                        <path id="vision-cone-fill" d="M200,200 L320,200" stroke="yellow" stroke-width="40" opacity="0.1" />
+                        <line id="vision-cone-line" x1="200" y1="200" x2="320" y2="200" stroke="yellow" stroke-width="1" stroke-dasharray="4" opacity="0.5" />
+
+                        <!-- Rotating Earth Body -->
+                        <g id="earth-body" transform="translate(200, 200)">
+                            <circle r="40" fill="#2563eb" stroke="#1e40af" stroke-width="2" />
+                            <!-- Continents -->
+                            <path d="M-20,-10 Q0,-30 20,-10 T30,20 T-10,30 T-30,10 Z" fill="#4ade80" opacity="0.9" />
+                            <path d="M10,-25 Q25,-35 30,-20 T20,-5 Z" fill="#4ade80" opacity="0.9" />
+                            <path d="M-25,15 Q-15,5 -5,15 T-15,35 Z" fill="#4ade80" opacity="0.9" />
+                        </g>
+
+                        <!-- Static Earth Label -->
+                        <text x="200" y="205" text-anchor="middle" fill="white" font-size="14" font-weight="bold" style="text-shadow: 1px 1px 2px black;">地球</text>
+                    </g>
+
+                    <!-- Moon Group -->
+                    <g id="moon-group" transform="translate(320, 200)">
+                        <!-- Moon Body -->
+                        <circle id="moon-body" r="28" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+                        
+                        <!-- Axis Grid -->
+                        <g id="moon-axis-grid">
+                            <line x1="-28" y1="0" x2="28" y2="0" stroke="#cbd5e1" stroke-width="1" />
+                            <line x1="0" y1="-28" x2="0" y2="28" stroke="#cbd5e1" stroke-width="1" />
+                        </g>
+
+                        <!-- Craters -->
+                        <g id="moon-craters">
+                            <circle cx="-10" cy="-8" r="5" fill="#cbd5e1" opacity="0.8" />
+                            <circle cx="12" cy="10" r="4" fill="#cbd5e1" opacity="0.8" />
+                            <circle cx="8" cy="-12" r="3" fill="#cbd5e1" opacity="0.8" />
+                        </g>
+                        
+                        <!-- Direction Arrow (Yellow) -->
+                        <g id="moon-arrow">
+                            <path d="M0,0 L20,0" stroke="#fbbf24" stroke-width="4" marker-end="url(#arrowhead)" />
+                        </g>
+
+                        <!-- Marker (Flag) -->
+                        <g id="moon-flag">
+                            <line x1="5" y1="0" x2="5" y2="-20" stroke="#ef4444" stroke-width="2" />
+                            <polygon points="5,-20 20,-15 5,-10" fill="#ef4444" stroke="#b91c1c" stroke-width="1" />
+                        </g>
+                        
+                        <!-- Text Labels -->
+                        <g id="moon-labels">
+                            <text x="-15" y="4" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="bold">背面</text>
+                            <text x="15" y="4" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="bold">正面</text>
+                        </g>
+                    </g>
+
+                    <!-- Angle Indicator -->
+                    <text id="rotation-angle-text" x="200" y="320" text-anchor="middle" fill="white" font-size="16" style="display: none;">
+                        自轉角度: 0°
+                    </text>
+                </svg>
+
+                <!-- Simulation Controls -->
+                <div class="flex gap-4 mt-4 w-full justify-center">
+                    <button id="btn-play" class="flex items-center gap-2 px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-full transition-colors font-bold shadow-lg">
+                        <i data-lucide="pause" class="w-4 h-4"></i> <span id="btn-play-text">暫停</span>
+                    </button>
+                    <button id="btn-reset" class="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-full transition-colors shadow-lg">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Controls & Explanation -->
+            <div class="p-6 md:p-8 flex flex-col gap-6 bg-indigo-50/50">
+                
+                <!-- Mode Selector -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-indigo-100">
+                    <h3 class="font-bold text-lg text-indigo-900 mb-3 flex items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-600 px-2 py-1 rounded text-sm">步驟 1</span>
+                        選擇觀察模式
+                    </h3>
+                    <div class="flex flex-col gap-2">
+                        <button onclick="setMode('rotation_only')" id="mode-rotation" class="mode-btn p-3 rounded-xl text-left transition-all border-2 flex items-center justify-between hover:bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">💫</span>
+                                <div><div class="font-bold text-slate-800">1. 只顯月球自轉</div></div>
+                            </div>
+                            <i data-lucide="check-circle" class="check-icon text-amber-500 hidden"></i>
+                        </button>
+
+                        <button onclick="setMode('revolution_only')" id="mode-revolution" class="mode-btn p-3 rounded-xl text-left transition-all border-2 flex items-center justify-between hover:bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🔄</span>
+                                <div>
+                                    <div class="font-bold text-slate-800">2. 月球公轉 + 自轉 (無地球)</div>
+                                    <div class="text-xs text-slate-500">不顯地球，觀察月球真的在轉</div>
+                                </div>
+                            </div>
+                            <i data-lucide="check-circle" class="check-icon text-blue-500 hidden"></i>
+                        </button>
+
+                        <button onclick="setMode('locked')" id="mode-locked" class="mode-btn p-3 rounded-xl text-left transition-all border-2 flex items-center justify-between bg-indigo-50 border-indigo-500 shadow-md">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🌍</span>
+                                <div><div class="font-bold text-slate-800">3. 現實情況：同步自轉</div></div>
+                            </div>
+                            <i data-lucide="check-circle" class="check-icon text-indigo-500"></i>
+                        </button>
+
+                        <button onclick="setMode('fixed')" id="mode-fixed" class="mode-btn p-3 rounded-xl text-left transition-all border-2 flex items-center justify-between hover:bg-slate-50">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🛸</span>
+                                <div><div class="font-bold text-slate-800">4. 假如月球不自轉</div></div>
+                            </div>
+                            <i data-lucide="check-circle" class="check-icon text-purple-500 hidden"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Observation Guide -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-indigo-100 flex-grow fade-in">
+                    <h3 class="font-bold text-lg text-indigo-900 mb-3 flex items-center gap-2">
+                        <span id="step-badge" class="bg-green-100 text-green-700 px-2 py-1 rounded text-sm">步驟 2</span>
+                        觀察重點
+                    </h3>
+                    
+                    <div id="observation-content" class="prose prose-slate text-sm leading-relaxed">
+                        <!-- Content will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lesson Summary & Quiz Section -->
+        <div class="p-6 md:p-8 border-t border-slate-100 bg-white">
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Analogy -->
+                <div class="flex-1">
+                    <h3 class="text-xl font-bold text-indigo-800 mb-4">💡 生活小譬喻</h3>
+                    <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+                        <p class="text-slate-700 mb-2"><strong>繞著朋友走一圈：</strong></p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-600 text-sm">
+                            <li><strong>對比模式 3：</strong> 如果你想讓你的臉<strong>始終看著朋友</strong>，你的身體其實也在慢慢轉動。</li>
+                            <li><strong>對比模式 4：</strong> 如果你堅持<strong>身體完全不轉</strong>，一直面向教室前方，那你繞到朋友背後時，朋友就只能看到你的背了！</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Quiz -->
+                <div class="flex-1">
+                    <h3 class="text-xl font-bold text-indigo-800 mb-4 flex items-center justify-between">
+                        📝 小測驗
+                        <button id="btn-start-quiz" onclick="startQuiz()" class="text-sm bg-indigo-600 text-white px-3 py-1 rounded-full">開始測驗</button>
+                    </h3>
+                    
+                    <div id="quiz-area" class="h-32 bg-slate-100 rounded-xl flex items-center justify-center text-slate-400">
+                        點擊「開始測驗」來挑戰自己！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-slate-400 mt-8 text-sm">
+            專為五年級自然科學課程設計
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // State variables
+        let isPlaying = true;
+        let mode = 'locked'; // 'rotation_only', 'revolution_only', 'locked', 'fixed'
+        let angle = 0;
+        let intervalId = null;
+
+        // Constants
+        const radius = 120;
+        const centerX = 200;
+        const centerY = 200;
+
+        // DOM Elements
+        const moonGroup = document.getElementById('moon-group');
+        const earthGroup = document.getElementById('earth-group');
+        const earthBody = document.getElementById('earth-body');
+        const orbitPath = document.getElementById('orbit-path');
+        const centerMarker = document.getElementById('center-marker');
+        const visionConeFill = document.getElementById('vision-cone-fill');
+        const visionConeLine = document.getElementById('vision-cone-line');
+        const btnPlay = document.getElementById('btn-play');
+        const btnPlayText = document.getElementById('btn-play-text');
+        const btnReset = document.getElementById('btn-reset');
+        const angleText = document.getElementById('rotation-angle-text');
+        
+        // Moon sub-elements for scaling
+        const moonBody = document.getElementById('moon-body');
+        const moonAxisGrid = document.getElementById('moon-axis-grid');
+        const moonArrow = document.getElementById('moon-arrow');
+        const moonFlag = document.getElementById('moon-flag');
+        const moonLabels = document.getElementById('moon-labels');
+
+        // Animation Loop
+        function startAnimation() {
+            if (intervalId) clearInterval(intervalId);
+            intervalId = setInterval(() => {
+                // CCW rotation (decreasing angle)
+                // Fix: Removed modulo (%) to prevent CSS transition "jump" when wrapping from 0 to 360.
+                // We let the angle grow/shrink indefinitely.
+                angle = angle - 1;
+                render();
+            }, 50);
+        }
+
+        function stopAnimation() {
+            if (intervalId) clearInterval(intervalId);
+            intervalId = null;
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                startAnimation();
+                btnPlay.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i> 暫停';
+            } else {
+                stopAnimation();
+                btnPlay.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> 開始';
+            }
+            lucide.createIcons();
+        }
+
+        function reset() {
+            angle = 0;
+            isPlaying = false;
+            stopAnimation();
+            btnPlay.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> 開始';
+            render();
+            lucide.createIcons();
+            
+            // Reset Quiz
+            document.getElementById('quiz-area').innerHTML = '點擊「開始測驗」來挑戰自己！';
+            document.getElementById('btn-start-quiz').style.display = 'inline-block';
+        }
+
+        // Main Render Function
+        function render() {
+            const rad = (angle * Math.PI) / 180;
+            let moonX, moonY, moonRotation, showEarth, showOrbit;
+            let earthRotation = angle * 8; // Faster Earth rotation
+
+            // Determine Logic based on Mode
+            if (mode === 'rotation_only') {
+                moonX = centerX;
+                moonY = centerY;
+                moonRotation = angle;
+                showEarth = false;
+                showOrbit = false;
+            } else if (mode === 'revolution_only') {
+                moonX = centerX + radius * Math.cos(rad);
+                moonY = centerY + radius * Math.sin(rad);
+                moonRotation = angle + 180;
+                showEarth = false;
+                showOrbit = true;
+            } else {
+                moonX = centerX + radius * Math.cos(rad);
+                moonY = centerY + radius * Math.sin(rad);
+                showEarth = true;
+                showOrbit = true;
+
+                if (mode === 'locked') {
+                    moonRotation = angle + 180;
+                } else {
+                    moonRotation = 0; // Fixed
+                }
+            }
+
+            // Update SVG Transforms
+            moonGroup.setAttribute('transform', `translate(${moonX}, ${moonY}) rotate(${moonRotation})`);
+            
+            if (showEarth) {
+                // BUG FIX: Ensure Earth stays at center (200, 200) while rotating
+                earthBody.setAttribute('transform', `translate(${centerX}, ${centerY}) rotate(${earthRotation})`);
+                visionConeFill.setAttribute('d', `M${centerX},${centerY} L${moonX},${moonY}`);
+                visionConeLine.setAttribute('x2', moonX);
+                visionConeLine.setAttribute('y2', moonY);
+            }
+
+            // Update Visibility
+            earthGroup.style.display = showEarth ? 'block' : 'none';
+            orbitPath.style.display = showOrbit ? 'block' : 'none';
+            centerMarker.style.display = (mode === 'revolution_only') ? 'block' : 'none';
+            
+            // Update Text
+            if (mode === 'rotation_only') {
+                angleText.style.display = 'block';
+                // Calculate normalized angle for display (0-360) even if angle is negative
+                let displayAngle = (360 - (angle % 360)) % 360;
+                angleText.textContent = `自轉角度: ${Math.round(displayAngle)}°`;
+            } else {
+                angleText.style.display = 'none';
+            }
+
+            // Scale Moon Elements for better visibility in rotation_only mode
+            const scale = mode === 'rotation_only' ? 1.5 : 1;
+            const bodyRadius = mode === 'rotation_only' ? 50 : 28;
+            
+            moonBody.setAttribute('r', bodyRadius);
+            
+            // Grid lines scaling
+            const gridLimit = mode === 'rotation_only' ? 50 : 28;
+            const lines = moonAxisGrid.querySelectorAll('line');
+            lines[0].setAttribute('x1', -gridLimit); lines[0].setAttribute('x2', gridLimit);
+            lines[1].setAttribute('y1', -gridLimit); lines[1].setAttribute('y2', gridLimit);
+
+            // Arrow & Flag scaling
+            if (mode === 'rotation_only') {
+                moonArrow.setAttribute('transform', 'scale(1.5)');
+                moonFlag.setAttribute('transform', 'scale(1.5) translate(0, -10)');
+                moonLabels.setAttribute('transform', 'scale(1.2)');
+            } else {
+                moonArrow.setAttribute('transform', 'scale(1)');
+                moonFlag.setAttribute('transform', 'translate(0, 0)');
+                moonLabels.setAttribute('transform', 'scale(1)');
+            }
+        }
+
+        // Mode Switching
+        function setMode(newMode) {
+            mode = newMode;
+            angle = 0; // Reset angle on mode switch for clarity
+            isPlaying = true;
+            btnPlay.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i> 暫停';
+            startAnimation();
+            lucide.createIcons();
+
+            // Update Buttons UI
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.className = 'mode-btn p-3 rounded-xl text-left transition-all border-2 flex items-center justify-between hover:bg-slate-50 border-slate-200 bg-white';
+                btn.querySelector('.check-icon').classList.add('hidden');
+            });
+
+            const activeBtn = document.getElementById(`mode-${newMode}`);
+            let activeColorClass = 'border-indigo-500 bg-indigo-50 shadow-md';
+            if (newMode === 'rotation_only') activeColorClass = 'border-amber-500 bg-amber-50 shadow-md';
+            if (newMode === 'revolution_only') activeColorClass = 'border-blue-500 bg-blue-50 shadow-md';
+            if (newMode === 'fixed') activeColorClass = 'border-purple-500 bg-purple-50 shadow-md';
+
+            activeBtn.className = `mode-btn p-3 rounded-xl text-left transition-all border-2 flex items-center justify-between ${activeColorClass}`;
+            activeBtn.querySelector('.check-icon').classList.remove('hidden');
+
+            // Update Explanation Text
+            updateExplanation(newMode);
+            render();
+        }
+
+        function updateExplanation(currentMode) {
+            const contentDiv = document.getElementById('observation-content');
+            const badge = document.getElementById('step-badge');
+            
+            let html = '';
+            let badgeClass = 'bg-indigo-100 text-indigo-700';
+
+            if (currentMode === 'rotation_only') {
+                badgeClass = 'bg-amber-100 text-amber-700';
+                html = `
+                    <div class="fade-in">
+                        <p class="font-bold text-amber-600 text-lg mb-2">什麼是自轉？</p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                            <li>就像陀螺一樣，星球繞著自己的中心軸旋轉。</li>
+                            <li>觀察畫面中的月球，它正在以自己的中心旋轉（逆時針方向）。</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (currentMode === 'revolution_only') {
+                badgeClass = 'bg-blue-100 text-blue-700';
+                html = `
+                    <div class="fade-in">
+                        <p class="font-bold text-blue-600 text-lg mb-2">月球真的有在轉嗎？</p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                            <li>現在我們把地球拿掉，只看月球的運動。</li>
+                            <li>請看<span class="text-amber-500 font-bold">黃色箭頭</span>！你會發現它在繞圈圈的過程中，方向一直在改變（逆時針轉動）。</li>
+                            <li>這證明了：<strong>月球其實一直都在自轉！</strong>並不是靜止不動的喔。</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (currentMode === 'locked') {
+                badgeClass = 'bg-indigo-100 text-indigo-700';
+                html = `
+                    <div class="fade-in">
+                        <p class="font-bold text-indigo-700 text-lg mb-2">現實情況：</p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                            <li>現在把地球放回去！</li>
+                            <li>你會發現月球旋轉的節奏（自轉），剛好跟它繞圈圈的節奏（公轉）一模一樣。</li>
+                            <li>結果：<span class="text-red-500 font-bold">旗子</span>剛好永遠指著地球。雖然月球在轉，但我們看起來它好像沒轉一樣。</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (currentMode === 'fixed') {
+                badgeClass = 'bg-purple-100 text-purple-700';
+                html = `
+                    <div class="fade-in">
+                        <p class="font-bold text-purple-700 text-lg mb-2">假如月球不自轉：</p>
+                        <ul class="list-disc pl-5 space-y-2 text-slate-700">
+                            <li>這是「如果月球完全不自轉」的樣子。</li>
+                            <li>注意看<span class="text-amber-500 font-bold">黃色箭頭</span>，它現在才是一直鎖死向右邊的。</li>
+                            <li>如果是這樣，當它繞到地球左邊時，我們就能看到背面了！</li>
+                        </ul>
+                    </div>
+                `;
+            }
+
+            contentDiv.innerHTML = html;
+            badge.className = `${badgeClass} px-2 py-1 rounded text-sm`;
+        }
+
+        // Quiz Logic
+        function startQuiz() {
+            document.getElementById('btn-start-quiz').style.display = 'none';
+            const quizArea = document.getElementById('quiz-area');
+            quizArea.classList.remove('h-32', 'bg-slate-100', 'flex', 'items-center', 'justify-center', 'text-slate-400');
+            quizArea.innerHTML = `
+                <div class="space-y-4 fade-in">
+                   <p class="font-bold text-slate-800">如果月球「完全不自轉」(模式 4)，地球上的人會看到什麼？</p>
+                   <div class="space-y-2">
+                     <button onclick="answerQuiz('wrong')" id="quiz-opt-a" class="w-full p-3 rounded-lg text-left border hover:bg-slate-50 border-slate-200">
+                       A. 永遠只看到同一面 (正面)
+                     </button>
+                     <button onclick="answerQuiz('correct')" id="quiz-opt-b" class="w-full p-3 rounded-lg text-left border hover:bg-slate-50 border-slate-200">
+                       B. 可以看到正面、背面和側面
+                     </button>
+                   </div>
+                   <div id="quiz-feedback" class="hidden"></div>
+                 </div>
+            `;
+        }
+
+        function answerQuiz(answer) {
+            const feedback = document.getElementById('quiz-feedback');
+            const btnA = document.getElementById('quiz-opt-a');
+            const btnB = document.getElementById('quiz-opt-b');
+            
+            feedback.classList.remove('hidden');
+            
+            // Reset styles
+            btnA.className = 'w-full p-3 rounded-lg text-left border border-slate-200 opacity-50 cursor-not-allowed';
+            btnB.className = 'w-full p-3 rounded-lg text-left border border-slate-200 opacity-50 cursor-not-allowed';
+            btnA.disabled = true;
+            btnB.disabled = true;
+
+            if (answer === 'correct') {
+                btnB.classList.remove('opacity-50', 'border-slate-200');
+                btnB.classList.add('bg-green-50', 'border-green-500', 'text-green-800');
+                feedback.innerHTML = `<div class="p-3 bg-green-100 text-green-800 rounded-lg animate-bounce text-center font-bold">🎉 答對了！因為它不轉身，我們就有機會看到它的每一面。</div>`;
+            } else {
+                btnA.classList.remove('opacity-50', 'border-slate-200');
+                btnA.classList.add('bg-red-50', 'border-red-500', 'text-red-800');
+                feedback.innerHTML = `<div class="p-3 bg-red-100 text-red-800 rounded-lg text-center">❌ 不對喔！那是「有自轉」的情況。試試看切換到「模式 4」再觀察一次旗子的位置。</div>`;
+            }
+        }
+
+        // Initialize
+        btnPlay.addEventListener('click', togglePlay);
+        btnReset.addEventListener('click', reset);
+        
+        // Start
+        startAnimation();
+        updateExplanation('locked');
+
+    </script>
+</body>
+</html>
